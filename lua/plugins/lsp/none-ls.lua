@@ -12,11 +12,12 @@ return {
 
 					-- Formatters
 					"stylua",
+					"shfmt",
 					"black",
 					"golangci_lint_ls",
+					"prettier", -- Markdown formatting
 
 					-- Deprecated LSPs in none-ls plugin
-					"beautysh",
 					"ruff",
 				},
 			})
@@ -46,6 +47,9 @@ return {
 				nls.builtins.formatting.stylua,
 				nls.builtins.formatting.gofmt,
 				nls.builtins.formatting.goimports,
+				nls.builtins.formatting.shfmt.with({
+					extra_args = { "-i", "4", "-ci", "-bn" },
+				}),
 
 				-- Markdown
 				nls.builtins.diagnostics.markdownlint_cli2.with({
@@ -78,7 +82,6 @@ return {
 
 				-- Formatters based-off the new none-ls-extras plugin
 				require("none-ls.diagnostics.ruff"),
-				require("none-ls.formatting.beautysh"),
 			})
 
 			opts.on_attach = function(current_client, bufnr)
