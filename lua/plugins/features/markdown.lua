@@ -85,4 +85,30 @@ return {
 			})
 		end,
 	},
+	{
+		"3rd/diagram.nvim",
+		dependencies = { "3rd/image.nvim" },
+		ft = { "markdown" },
+		opts = {
+			renderer_options = {
+				mermaid = { theme = "dark" },
+			},
+		},
+		config = function(_, opts)
+			opts.integrations = { require("diagram.integrations.markdown") }
+			require("diagram").setup(opts)
+
+			-- Hide mermaid code unless the cursor is inside the block
+			local conceal = require("mermaid-conceal")
+			vim.api.nvim_create_autocmd("FileType", {
+				pattern = "markdown",
+				callback = function(ev)
+					conceal.attach(ev.buf)
+				end,
+			})
+			if vim.bo.filetype == "markdown" then
+				conceal.attach(vim.api.nvim_get_current_buf())
+			end
+		end,
+	},
 }
