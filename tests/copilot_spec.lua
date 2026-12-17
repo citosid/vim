@@ -49,4 +49,15 @@ T['copilot']['filetypes configured'] = function()
   MiniTest.expect.no_equality(vim.g.copilot_filetypes, nil)
 end
 
+-- Test that copilot.vim uses the Haiku model
+T['copilot']['model is claude-haiku-5.5'] = function()
+  MiniTest.expect.equality(vim.g.copilot_model, 'claude-haiku-5.5')
+end
+
+-- Test that CopilotChat uses the Haiku model
+T['copilot']['chat model is claude-haiku-5.5'] = function()
+  require('lazy').load({ plugins = { 'CopilotChat.nvim' } })
+  MiniTest.expect.equality(require('CopilotChat').config.model, 'claude-haiku-5.5')
+end
+
 return T

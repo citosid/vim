@@ -350,7 +350,7 @@ Each step follows the TDD cycle:
    - `<C-Y>` → accept full suggestion
    - `<C-O>` → accept word
 3. Disable tab mapping (`copilot_no_tab_map = true`)
-4. Set model to claude-3.7-sonnet-thought
+4. Set model to claude-haiku-5.5
 
 **Test Requirements:**
 

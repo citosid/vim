@@ -81,7 +81,7 @@ vim.opt = {
       auto_trigger = true,
     },
     -- Model specification
-    model = "claude-3.7-sonnet",
+    model = "claude-haiku-5.5",
     -- Chat configuration
     chat = {
       enabled = true,
